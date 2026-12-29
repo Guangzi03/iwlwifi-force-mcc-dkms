@@ -48,6 +48,7 @@
 | 包名在原包名后追加 `-dkms` | `pkgname=${_pkgname}-dkms`，`_pkgname=iwlwifi-force-mcc` | ✅ |
 | 常用 `$_pkgname` 表示去掉 `-dkms` 的名称 | 已使用 | ✅ |
 | `depends` 加入 `dkms` | `depends=('dkms')` | ✅ |
+| 避免与同类覆盖 `iwlwifi` 的包并存 | `conflicts=('iwlwifi-lar-disable-dkms')` | ✅ |
 | **不要**在 PKGBUILD 中加入 `linux-headers` 或任何头文件包依赖 | 未加入；`linux-headers` 为 `dkms` 的可选依赖，由用户按内核安装 | ✅ |
 | 源码安装到 `/usr/src/PACKAGE_NAME-PACKAGE_VERSION` | `/usr/src/iwlwifi-force-mcc-7.3.9/` | ✅ |
 | 建议 `PACKAGE_NAME=$_pkgname`、`PACKAGE_VERSION=$pkgver` | `PACKAGE_NAME="iwlwifi-force-mcc"`、`PACKAGE_VERSION="@PKGVER@"` 经 `sed` 替换成 `7.3.9` | ✅ |

@@ -8,6 +8,7 @@ arch=('x86_64')
 url='https://github.com/archlinux/linux'
 license=('GPL-2.0-only OR BSD-3-Clause')
 depends=('dkms')
+conflicts=('iwlwifi-lar-disable-dkms')
 source=(
   'iwlwifi-src-7.3.9-arch1.tar.zst'
   'force-mcc.patch'

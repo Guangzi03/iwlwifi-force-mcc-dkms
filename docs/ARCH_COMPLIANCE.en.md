@@ -48,6 +48,7 @@ This document checks the package against the officially consulted Arch documenta
 | Append `-dkms` to original package name | `pkgname=${_pkgname}-dkms`, `_pkgname=iwlwifi-force-mcc` | ✅ |
 | Use `$_pkgname` for name without `-dkms` | Used | ✅ |
 | Add `dkms` to `depends` | `depends=('dkms')` | ✅ |
+| Prevent coexistence with competing packages overriding `iwlwifi` | `conflicts=('iwlwifi-lar-disable-dkms')` | ✅ |
 | **Do not** include `linux-headers` or any header package in PKGBUILD | Not included; `linux-headers` is an optional dependency of `dkms`, installed by the user per kernel | ✅ |
 | Install source to `/usr/src/PACKAGE_NAME-PACKAGE_VERSION` | `/usr/src/iwlwifi-force-mcc-7.3.9/` | ✅ |
 | Recommend `PACKAGE_NAME=$_pkgname`, `PACKAGE_VERSION=$pkgver` | `PACKAGE_NAME="iwlwifi-force-mcc"`, `PACKAGE_VERSION="@PKGVER@"` substituted to `7.3.9` by `sed` | ✅ |

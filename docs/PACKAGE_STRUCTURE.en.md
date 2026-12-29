@@ -87,6 +87,7 @@ arch=('x86_64')
 url='https://github.com/archlinux/linux'
 license=('GPL-2.0-only OR BSD-3-Clause')
 depends=('dkms')
+conflicts=('iwlwifi-lar-disable-dkms')
 source=(
   'iwlwifi-src-7.3.9-arch1.tar.zst'
   'force-mcc.patch'
@@ -124,6 +125,7 @@ package() {
 | `arch` | `x86_64` | Host and Arch official kernel architecture |
 | `license` | `GPL-2.0-only OR BSD-3-Clause` | Matches kernel source licenses |
 | `depends` | `('dkms')` | Only `dkms`; **no** explicit `linux-headers` (see §3.2) |
+| `conflicts` | `('iwlwifi-lar-disable-dkms')` | Mutually exclusive with the competing LAR DKMS package that also overrides `iwlwifi`, preventing module clashes when both are installed (recommended by AUR guidelines) |
 | `backup` | `('etc/modprobe.d/iwlwifi-force-mcc.conf')` | Preserves user edits to the country code on package upgrade (new version stored as `.pacnew`) and as `.pacsave` on removal, instead of overwriting |
 | `options` | `('!strip')` | No stripping of package contents (source package; actual modules built later by DKMS) |
 

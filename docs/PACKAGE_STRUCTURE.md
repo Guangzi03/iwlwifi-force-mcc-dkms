@@ -87,6 +87,7 @@ arch=('x86_64')
 url='https://github.com/archlinux/linux'
 license=('GPL-2.0-only OR BSD-3-Clause')
 depends=('dkms')
+conflicts=('iwlwifi-lar-disable-dkms')
 source=(
   'iwlwifi-src-7.3.9-arch1.tar.zst'
   'force-mcc.patch'
@@ -124,6 +125,7 @@ package() {
 | `arch` | `x86_64` | 本机与 Arch 官方内核架构 |
 | `license` | `GPL-2.0-only OR BSD-3-Clause` | 与内核源码许可一致 |
 | `depends` | `('dkms')` | 仅依赖 `dkms`；**不**显式依赖 `linux-headers`（见 §3.2） |
+| `conflicts` | `('iwlwifi-lar-disable-dkms')` | 与同类覆盖 `iwlwifi` 的 LAR DKMS 包互斥，避免两个方案同时安装导致模块互相覆盖（AUR 规范建议） |
 | `backup` | `('etc/modprobe.d/iwlwifi-force-mcc.conf')` | 包升级时保留用户对国家码的修改（新版本配置另存为 `.pacnew`），卸载时保留为 `.pacsave`，不被直接覆盖 |
 | `options` | `('!strip')` | 不对包内文件做 strip（源码包，实际模块由 DKMS 后续编译） |
 
