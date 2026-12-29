@@ -1,0 +1,20 @@
+# /etc/modprobe.d/iwlwifi-force-mcc.conf (example)
+#
+# force_mcc: force the firmware LAR country code (ISO 3166 alpha-2, 2 UPPERCASE letters).
+# Empty/commented -> preserve upstream default behaviour.
+# Only set the country code for YOUR actual region and comply with local radio regulations.
+
+# Mainland China (CN): 5 GHz AP on channels 149-165 (36-48 remain passive-scan / indoor).
+# options iwlwifi force_mcc=CN
+
+# United States (US):
+# options iwlwifi force_mcc=US
+
+# Japan (JP):
+# options iwlwifi force_mcc=JP
+
+# European Union / Germany (DE) as an example:
+# options iwlwifi force_mcc=DE
+
+# Regulatory notice: transmitting on unauthorized channels or power levels may be illegal.
+# This package ships with all lines commented by default; uncomment only the line for your region.

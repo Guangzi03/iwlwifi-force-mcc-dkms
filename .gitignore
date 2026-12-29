@@ -1,0 +1,65 @@
+# ==============================================================================
+# .gitignore — iwlwifi-force-mcc-dkms
+#
+# Only source, packaging harness, documentation and examples are tracked.
+# IMPORTANT: iwlwifi-src-*.tar.zst MUST be tracked (offline reproducible build).
+#            Do NOT add broad patterns such as *.tar.zst or *.zst.
+# ==============================================================================
+
+# --- Built Arch packages (regenerate with `makepkg -f`) ---
+*.pkg.tar.zst
+*.pkg.tar.zst.sig
+*.src.tar.gz
+
+# --- Local sparse kernel development checkout (archlinux/linux v7.3.9-arch1) ---
+# Contains a local git reflog; must never be committed.
+/linux-src/
+
+# --- makepkg temporary work directories ---
+/src/
+/pkg/
+
+# --- Kernel / kbuild build leftovers ---
+*.o
+*.ko
+*.ko.zst
+*.cmd
+*.mod
+*.mod.c
+Module.symvers
+modules.order
+modules.builtin
+modules.builtin.modinfo
+.tmp_versions/
+
+# --- Patch, pacman and backup leftovers ---
+*.orig
+*.rej
+*.pacnew
+*.pacsave
+*.bak
+*.tmp
+
+# --- Editor, IDE and language-server artifacts (clangd / IntelliSense) ---
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.clangd/
+.cache/
+compile_commands.json
+
+# --- OS metadata ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local secrets / credentials (privacy guard) ---
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.ppk
