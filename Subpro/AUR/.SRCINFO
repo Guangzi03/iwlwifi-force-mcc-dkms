@@ -1,0 +1,21 @@
+pkgbase = iwlwifi-force-mcc-dkms
+	pkgdesc = Intel iwlwifi driver with force_mcc module parameter to set firmware LAR country code for 5 GHz AP
+	pkgver = 7.3.9
+	pkgrel = 1
+	url = https://github.com/Guangzi03/iwlwifi-force-mcc-dkms
+	arch = x86_64
+	license = GPL-2.0-only OR BSD-3-Clause
+	depends = dkms
+	conflicts = iwlwifi-lar-disable-dkms
+	options = !strip
+	backup = etc/modprobe.d/iwlwifi-force-mcc.conf
+	source = https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v7.3.9-1/iwlwifi-src-7.3.9-arch1.tar.zst
+	source = https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v7.3.9-1/force-mcc.patch
+	source = https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v7.3.9-1/dkms.conf
+	source = https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v7.3.9-1/iwlwifi-force-mcc.conf
+	sha256sums = 1c277c904203537c07137729866815619b6d7d302769059dcc22e56802c8dfb1
+	sha256sums = 4a593d8d721eafb3e56af1db6aff0daee00d0fa19e3626455e39f5e794542ac9
+	sha256sums = 91eeec4050d96713a6bab15746edf246c8a8317b10ff50bba23d7484f7d6ac1f
+	sha256sums = 3cacb13da15952184ee051f2d21a0aeddfc697129a406175abc2544a92037ee2
+
+pkgname = iwlwifi-force-mcc-dkms
