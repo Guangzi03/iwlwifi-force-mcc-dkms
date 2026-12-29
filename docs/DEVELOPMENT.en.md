@@ -119,6 +119,7 @@ After each change, follow [TESTING.en.md](TESTING.en.md): build verification →
 ## 7. Repository Maintenance Tips
 
 - Before committing, run `sh examples/verify-force-mcc.sh` and §3/§4 checks;
+- When changing AUR metadata, run `makepkg --printsrcinfo > .SRCINFO` first, then `bash examples/verify-aur-srcinfo.sh --online`; see [AUR_MAINTENANCE.en.md](AUR_MAINTENANCE.en.md) for AUR submission, kernel upgrades and broken-state handling;
 - Keep bilingual docs in sync;
 - Update [CREDITS.en.md](CREDITS.en.md) when changing references;
 - Update [SYSTEM_REQUIREMENTS.en.md](SYSTEM_REQUIREMENTS.en.md) when changing kernel baseline, ABI or compliance notes.

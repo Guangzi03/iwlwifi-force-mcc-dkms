@@ -20,7 +20,8 @@ iwlwifi-force-mcc-dkms/
 ├── iwlwifi-force-mcc.conf          # /etc/modprobe.d/ 配置模板（默认注释）
 ├── iwlwifi-src-7.3.9-arch1.tar.zst # 洁净源码 tarball（含 drivers/.../iwlwifi）
 ├── .gitignore                      # 排除构建产物与本地内核开发树
-├── docs/                           # 中英文专题文档（10 个主题）
+├── Subpro/AUR/                     # AUR 提交专用构建文件（PKGBUILD/.SRCINFO/LICENSE）
+├── docs/                           # 中英文专题文档（11 个主题）
 │   ├── ARCHITECTURE.md / .en.md
 │   ├── DESIGN.md / .en.md
 │   ├── PACKAGE_STRUCTURE.md / .en.md
@@ -30,11 +31,13 @@ iwlwifi-force-mcc-dkms/
 │   ├── DEVELOPMENT.md / .en.md
 │   ├── TESTING.md / .en.md
 │   ├── SYSTEM_REQUIREMENTS.md / .en.md
-│   └── CREDITS.md / .en.md
+│   ├── CREDITS.md / .en.md
+│   └── AUR_MAINTENANCE.md / .en.md
 └── examples/                       # 示例配置、校验脚本、验证样例
     ├── README.md / .en.md
     ├── iwlwifi-force-mcc.conf.example
     ├── verify-force-mcc.sh
+    ├── verify-aur-srcinfo.sh
     └── iw-reg-get-verify.example.txt
 ```
 
@@ -51,8 +54,9 @@ iwlwifi-force-mcc-dkms/
 | `force-mcc.patch` | 向内核 iwlwifi 源码注入 `force_mcc` 参数与处理逻辑 | 是 |
 | `iwlwifi-force-mcc.conf` | 安装为 `/etc/modprobe.d/iwlwifi-force-mcc.conf`，附 CN 示例，默认不启用 | 是 |
 | `iwlwifi-src-7.3.9-arch1.tar.zst` | 与 `v7.3.9-arch1` 对应的洁净 `drivers/net/wireless/intel/iwlwifi` 源码 | 是 |
-| `docs/` | 中英双语专题文档（功能、设计、打包、规范、使用、排障、开发、测试、系统要求、致谢） | 是 |
-| `examples/` | modprobe 配置示例、一键校验脚本、`iw reg get` 验证样例 | 是 |
+| `Subpro/AUR/` | AUR 专用构建文件（`PKGBUILD`/`.SRCINFO`/`LICENSE`），`_tag` 与 `pkgver`/`pkgrel` 解耦 | 是 |
+| `docs/` | 中英双语专题文档（功能、设计、打包、规范、使用、排障、开发、测试、系统要求、致谢、AUR 维护） | 是 |
+| `examples/` | modprobe 配置示例、运行校验脚本、AUR 元数据校验脚本、`iw reg get` 验证样例 | 是 |
 | `linux-src/` | 本地 sparse 方式克隆的 `archlinux/linux` 开发树，仅用于生成上面的 tarball 与本地编译验证 | **否**（`.gitignore` 排除） |
 | `*.pkg.tar.zst` | `makepkg` 产出的本地安装包 | **否**（`.gitignore` 排除） |
 | `src/`、`pkg/` | `makepkg` 的临时解包/打包目录 | **否**（`.gitignore` 排除） |

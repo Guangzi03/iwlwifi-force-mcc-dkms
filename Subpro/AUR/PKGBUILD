@@ -1,5 +1,8 @@
 # Maintainer: Guangzi03 <1721619504 at qq dot com>
 _pkgname=iwlwifi-force-mcc
+# Immutable GitHub release tag hosting the 4 source files; decoupled from
+# pkgver/pkgrel so incrementing pkgrel alone never breaks the source URLs.
+_tag='v7.3.9-1'
 pkgname=${_pkgname}-dkms
 pkgver=7.3.9
 pkgrel=1
@@ -10,10 +13,10 @@ license=('GPL-2.0-only OR BSD-3-Clause')
 depends=('dkms')
 conflicts=('iwlwifi-lar-disable-dkms')
 source=(
-  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v${pkgver}-${pkgrel}/iwlwifi-src-7.3.9-arch1.tar.zst"
-  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v${pkgver}-${pkgrel}/force-mcc.patch"
-  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v${pkgver}-${pkgrel}/dkms.conf"
-  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/v${pkgver}-${pkgrel}/iwlwifi-force-mcc.conf"
+  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/${_tag}/iwlwifi-src-7.3.9-arch1.tar.zst"
+  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/${_tag}/force-mcc.patch"
+  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/${_tag}/dkms.conf"
+  "https://raw.githubusercontent.com/Guangzi03/iwlwifi-force-mcc-dkms/${_tag}/iwlwifi-force-mcc.conf"
 )
 sha256sums=(
   '1c277c904203537c07137729866815619b6d7d302769059dcc22e56802c8dfb1'

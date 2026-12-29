@@ -98,3 +98,4 @@
 - 系统环境要求与 ABI 风险详析：[SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md)
 - 设计决策与方案选型：[DESIGN.md](DESIGN.md)
 - 开发维护与编码规范：[DEVELOPMENT.md](DEVELOPMENT.md)
+- AUR 提交、`.SRCINFO` 一致性与内核升级维护 SOP：[AUR_MAINTENANCE.md](AUR_MAINTENANCE.md)

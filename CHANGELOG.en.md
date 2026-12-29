@@ -6,6 +6,20 @@ This project follows the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
+## [Unreleased] - 2026-12-29
+
+### Added
+- AUR-ready build directory `Subpro/AUR/` (`PKGBUILD` / `.SRCINFO` / `LICENSE`) with `source` pinned to a fixed GitHub tag, installable via `yay -S iwlwifi-force-mcc-dkms`.
+- `conflicts=('iwlwifi-lar-disable-dkms')` in both local and AUR PKGBUILDs to prevent module clashes with the competing iwlwifi LAR DKMS package.
+- Immutable `_tag='v7.3.9-1'` constant decoupling AUR `source` URLs from `pkgver`/`pkgrel`, so routine `pkgrel` bumps no longer require a new tag (avoiding 404s).
+- Read-only AUR metadata consistency checker `examples/verify-aur-srcinfo.sh` (`.SRCINFO` vs `PKGBUILD`, tag decoupling, source/sha256sums alignment; `--online` optionally verifies remote sources).
+- Bilingual `docs/AUR_MAINTENANCE.md`: AUR maintenance SOP covering the `.SRCINFO` rule, major kernel upgrade checklist, upstream LAR refactoring / broken-state handling, and initial submission.
+
+### Documentation
+- Synced directory trees, documentation indexes and cross-references in README, `PACKAGE_STRUCTURE`, `DEVELOPMENT`, `ARCH_COMPLIANCE` and `examples/README` (bilingual).
+
+---
+
 ## [7.3.9-1] - 2026-12-29
 
 ### Added

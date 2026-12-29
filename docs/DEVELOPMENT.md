@@ -119,6 +119,7 @@ modinfo -F parm iwlwifi | grep force_mcc
 ## 7. 仓库维护建议
 
 - 提交前运行 `sh examples/verify-force-mcc.sh` 与本文档 §3/§4 检查；
+- 改动 AUR 元数据时，先 `makepkg --printsrcinfo > .SRCINFO`，再运行 `bash examples/verify-aur-srcinfo.sh --online`；AUR 提交、内核升级与 broken 处理流程见 [AUR_MAINTENANCE.md](AUR_MAINTENANCE.md)；
 - 保持中英双语文档同步更新；
 - 更新参考来源时同步 [CREDITS.md](CREDITS.md)；
 - 内核基线、ABI 与合规说明变更时同步 [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md)。

@@ -107,11 +107,13 @@ iwlwifi-force-mcc-dkms/
 ├── iwlwifi-force-mcc.conf          # modprobe config template (commented, backup)
 ├── iwlwifi-src-7.3.9-arch1.tar.zst # clean source tarball for v7.3.9-arch1
 ├── .gitignore                      # excludes build artifacts and local kernel tree
+├── Subpro/AUR/                     # AUR-only build files (PKGBUILD/.SRCINFO/LICENSE)
 ├── docs/                           # bilingual topic docs (see index)
 └── examples/                       # configs, verification script, sample output
     ├── README.md / .en.md
     ├── iwlwifi-force-mcc.conf.example
     ├── verify-force-mcc.sh
+    ├── verify-aur-srcinfo.sh
     └── iw-reg-get-verify.example.txt
 ```
 
@@ -144,6 +146,7 @@ Built packages (`*.pkg.tar.zst`) and the local kernel development tree `linux-sr
 | Test plan, reproduction steps, verification criteria | [TESTING.en.md](docs/TESTING.en.md) | [TESTING.md](docs/TESTING.md) |
 | System requirements, ABI risk, Secure Boot, compatibility matrix | [SYSTEM_REQUIREMENTS.en.md](docs/SYSTEM_REQUIREMENTS.en.md) | [SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) |
 | Credits: references, authors, scope of reuse | [CREDITS.en.md](docs/CREDITS.en.md) | [CREDITS.md](docs/CREDITS.md) |
+| AUR maintenance SOP: `.SRCINFO`, kernel upgrades, broken handling | [AUR_MAINTENANCE.en.md](docs/AUR_MAINTENANCE.en.md) | [AUR_MAINTENANCE.md](docs/AUR_MAINTENANCE.md) |
 
 ### `examples/`
 
@@ -151,7 +154,8 @@ Built packages (`*.pkg.tar.zst`) and the local kernel development tree `linux-sr
 |---|---|
 | Examples guide | [examples/README.en.md](examples/README.en.md) / [README.md](examples/README.md) |
 | modprobe config examples (multi-region) | [examples/iwlwifi-force-mcc.conf.example](examples/iwlwifi-force-mcc.conf.example) |
-| One-shot read-only verification script | [examples/verify-force-mcc.sh](examples/verify-force-mcc.sh) |
+| One-shot read-only verification script (runtime) | [examples/verify-force-mcc.sh](examples/verify-force-mcc.sh) |
+| AUR metadata consistency checker | [examples/verify-aur-srcinfo.sh](examples/verify-aur-srcinfo.sh) |
 | `iw reg get` sample output | [examples/iw-reg-get-verify.example.txt](examples/iw-reg-get-verify.example.txt) |
 
 ---

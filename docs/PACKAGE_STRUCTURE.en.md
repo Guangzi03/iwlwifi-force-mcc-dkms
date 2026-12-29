@@ -20,7 +20,8 @@ iwlwifi-force-mcc-dkms/
 ├── iwlwifi-force-mcc.conf          # /etc/modprobe.d/ config template (commented)
 ├── iwlwifi-src-7.3.9-arch1.tar.zst # clean source tarball (drivers/.../iwlwifi)
 ├── .gitignore                      # excludes build artifacts and local kernel tree
-├── docs/                           # bilingual topic docs (10 topics)
+├── Subpro/AUR/                     # AUR-only build files (PKGBUILD/.SRCINFO/LICENSE)
+├── docs/                           # bilingual topic docs (11 topics)
 │   ├── ARCHITECTURE.md / .en.md
 │   ├── DESIGN.md / .en.md
 │   ├── PACKAGE_STRUCTURE.md / .en.md
@@ -30,11 +31,13 @@ iwlwifi-force-mcc-dkms/
 │   ├── DEVELOPMENT.md / .en.md
 │   ├── TESTING.md / .en.md
 │   ├── SYSTEM_REQUIREMENTS.md / .en.md
-│   └── CREDITS.md / .en.md
+│   ├── CREDITS.md / .en.md
+│   └── AUR_MAINTENANCE.md / .en.md
 └── examples/                       # configs, verification script, sample output
     ├── README.md / .en.md
     ├── iwlwifi-force-mcc.conf.example
     ├── verify-force-mcc.sh
+    ├── verify-aur-srcinfo.sh
     └── iw-reg-get-verify.example.txt
 ```
 
@@ -51,8 +54,9 @@ iwlwifi-force-mcc-dkms/
 | `force-mcc.patch` | Injects the `force_mcc` parameter and handling into iwlwifi sources | Yes |
 | `iwlwifi-force-mcc.conf` | Installed as `/etc/modprobe.d/iwlwifi-force-mcc.conf`, CN example, disabled by default | Yes |
 | `iwlwifi-src-7.3.9-arch1.tar.zst` | Clean `drivers/net/wireless/intel/iwlwifi` source matching `v7.3.9-arch1` | Yes |
-| `docs/` | Bilingual topic docs (architecture, design, packaging, compliance, usage, troubleshooting, development, testing, system requirements, credits) | Yes |
-| `examples/` | modprobe config example, one-shot verification script, `iw reg get` sample output | Yes |
+| `Subpro/AUR/` | AUR-only build files (`PKGBUILD`/`.SRCINFO`/`LICENSE`), `_tag` decoupled from `pkgver`/`pkgrel` | Yes |
+| `docs/` | Bilingual topic docs (architecture, design, packaging, compliance, usage, troubleshooting, development, testing, system requirements, credits, AUR maintenance) | Yes |
+| `examples/` | modprobe config example, runtime check script, AUR metadata checker, `iw reg get` sample output | Yes |
 | `linux-src/` | Local sparse `archlinux/linux` checkout used to produce the tarball and for local build verification | **No** (`.gitignore`) |
 | `*.pkg.tar.zst` | `makepkg` output packages | **No** (`.gitignore`) |
 | `src/`, `pkg/` | `makepkg` temporary unpack/package directories | **No** (`.gitignore`) |

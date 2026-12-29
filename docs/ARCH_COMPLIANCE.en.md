@@ -98,3 +98,4 @@ The following are documented as non-violations but recorded for transparency:
 - System requirements & ABI risk: [SYSTEM_REQUIREMENTS.en.md](SYSTEM_REQUIREMENTS.en.md)
 - Design decisions & option comparison: [DESIGN.en.md](DESIGN.en.md)
 - Development & coding conventions: [DEVELOPMENT.en.md](DEVELOPMENT.en.md)
+- AUR submission, `.SRCINFO` consistency & kernel-upgrade maintenance SOP: [AUR_MAINTENANCE.en.md](AUR_MAINTENANCE.en.md)

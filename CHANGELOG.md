@@ -6,6 +6,20 @@
 
 ---
 
+## [Unreleased] - 2026-12-29
+
+### 新增
+- 新增 AUR 就绪构建目录 `Subpro/AUR/`（`PKGBUILD` / `.SRCINFO` / `LICENSE`）：`source` 指向 GitHub 固定 tag，AUR 版本可经 `yay -S iwlwifi-force-mcc-dkms` 安装。
+- 新增 `conflicts=('iwlwifi-lar-disable-dkms')`（本地版与 AUR 版一致），避免与同类覆盖 `iwlwifi` 的 DKMS 包并存导致模块互相覆盖。
+- 新增 `_tag='v7.3.9-1'` 常量使 AUR `source` URL 与 `pkgver`/`pkgrel` 解耦：日常递增 `pkgrel` 不再需要打新 tag，避免 404 断链。
+- 新增 AUR 元数据一致性只读校验脚本 `examples/verify-aur-srcinfo.sh`（校验 `.SRCINFO` 与 `PKGBUILD` 一致、`_tag` 解耦、source/sha256sums 对齐；`--online` 加联网校验）。
+- 新增中英双语 `docs/AUR_MAINTENANCE.md`：AUR 维护 SOP，覆盖 `.SRCINFO` 铁律、内核大版本升级清单、上游 LAR 重构/broken 处理与首次提交流程。
+
+### 文档
+- 同步更新 README、`PACKAGE_STRUCTURE`、`DEVELOPMENT`、`ARCH_COMPLIANCE`、`examples/README`（中英双语）的目录树、文档索引与交叉引用。
+
+---
+
 ## [7.3.9-1] - 2026-12-29
 
 ### 新增

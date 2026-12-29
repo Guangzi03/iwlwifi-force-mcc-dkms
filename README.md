@@ -107,11 +107,13 @@ iwlwifi-force-mcc-dkms/
 ├── iwlwifi-force-mcc.conf          # modprobe 配置模板（默认注释，backup 文件）
 ├── iwlwifi-src-7.3.9-arch1.tar.zst # 与 v7.3.9-arch1 对应的洁净源码 tarball
 ├── .gitignore                      # 排除构建产物与本地内核开发树
+├── Subpro/AUR/                     # AUR 提交专用构建文件（PKGBUILD/.SRCINFO/LICENSE）
 ├── docs/                           # 中英双语专题文档（见文档索引）
 └── examples/                       # 配置示例、校验脚本、验证样例
     ├── README.md / .en.md
     ├── iwlwifi-force-mcc.conf.example
     ├── verify-force-mcc.sh
+    ├── verify-aur-srcinfo.sh
     └── iw-reg-get-verify.example.txt
 ```
 
@@ -144,6 +146,7 @@ iwlwifi-force-mcc-dkms/
 | 测试方案、复现步骤、验证标准 | [TESTING.md](docs/TESTING.md) | [TESTING.en.md](docs/TESTING.en.md) |
 | 系统环境要求、ABI 风险、Secure Boot、兼容性矩阵 | [SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | [SYSTEM_REQUIREMENTS.en.md](docs/SYSTEM_REQUIREMENTS.en.md) |
 | 致谢：参考项目、作者与参考内容范围 | [CREDITS.md](docs/CREDITS.md) | [CREDITS.en.md](docs/CREDITS.en.md) |
+| AUR 维护 SOP：`.SRCINFO`、内核升级、broken 处理 | [AUR_MAINTENANCE.md](docs/AUR_MAINTENANCE.md) | [AUR_MAINTENANCE.en.md](docs/AUR_MAINTENANCE.en.md) |
 
 ### `examples/` 示例
 
@@ -151,7 +154,8 @@ iwlwifi-force-mcc-dkms/
 |---|---|
 | 示例说明 | [examples/README.md](examples/README.md) / [.en.md](examples/README.en.md) |
 | modprobe 配置示例（多地区） | [examples/iwlwifi-force-mcc.conf.example](examples/iwlwifi-force-mcc.conf.example) |
-| 一键只读校验脚本 | [examples/verify-force-mcc.sh](examples/verify-force-mcc.sh) |
+| 一键只读校验脚本（运行环境） | [examples/verify-force-mcc.sh](examples/verify-force-mcc.sh) |
+| AUR 元数据一致性校验脚本 | [examples/verify-aur-srcinfo.sh](examples/verify-aur-srcinfo.sh) |
 | `iw reg get` 验证样例输出 | [examples/iw-reg-get-verify.example.txt](examples/iw-reg-get-verify.example.txt) |
 
 ---
